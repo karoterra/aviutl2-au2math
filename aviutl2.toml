@@ -1,0 +1,28 @@
+#:schema ./.aviutl2-cli/aviutl2.schema.json
+# 設定ファイルについては https://github.com/sevenc-nanashi/aviutl2-cli を参照してください。
+
+# プロジェクト設定
+
+[project]
+id = "Karoterra.Au2Math"
+name = "au2math"
+version = "0.1.0"
+
+# 開発時の設定
+
+[development]
+aviutl2_version = "latest"
+
+# 成果物の設定
+
+## au2math.mod2
+[artifacts.au2math-mod2]
+destination = "Script/au2math.mod2"
+
+[artifacts.au2math-mod2.profiles.debug]
+build = "cargo build"
+source = "target/debug/au2math.dll"
+
+[artifacts.au2math-mod2.profiles.release]
+build = "cargo build --release"
+source = "target/release/au2math.dll"

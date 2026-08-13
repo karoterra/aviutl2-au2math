@@ -1,0 +1,11 @@
+[package]
+name = "aviutl2-au2math"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "au2math"
+crate-type = ["cdylib"]
+
+[dependencies]
+aviutl2 = "0.43.0"

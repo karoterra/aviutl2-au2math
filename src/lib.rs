@@ -1,4 +1,10 @@
-use aviutl2::{AnyResult, module::ScriptModuleFunctions, tracing};
+mod vec2;
+
+use aviutl2::{
+    AnyResult,
+    module::{ScriptModuleFunctions, ScriptModuleUserData},
+    tracing,
+};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -37,6 +43,22 @@ impl Au2MathModule {
 impl Au2MathModule {
     fn version() -> String {
         VERSION.to_string()
+    }
+
+    fn vec2(x: f64, y: f64) -> ScriptModuleUserData<crate::vec2::Vec2> {
+        crate::vec2::Vec2::new(x, y).into()
+    }
+
+    fn vec2_zero() -> ScriptModuleUserData<crate::vec2::Vec2> {
+        crate::vec2::Vec2::zero().into()
+    }
+
+    fn vec2_one() -> ScriptModuleUserData<crate::vec2::Vec2> {
+        crate::vec2::Vec2::one().into()
+    }
+
+    fn vec2_splat(v: f64) -> ScriptModuleUserData<crate::vec2::Vec2> {
+        crate::vec2::Vec2::splat(v).into()
     }
 }
 

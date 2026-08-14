@@ -17,7 +17,7 @@ aviutl2_version = "latest"
 
 ## au2math.mod2
 [artifacts.au2math-mod2]
-destination = "Script/au2math.mod2"
+destination = "Script/Karoterra.Au2Math/au2math.mod2"
 
 [artifacts.au2math-mod2.profiles.debug]
 build = "cargo build"
@@ -26,3 +26,22 @@ source = "target/debug/au2math.dll"
 [artifacts.au2math-mod2.profiles.release]
 build = "cargo build --release"
 source = "target/release/au2math.dll"
+
+## au2math_test.obj2 (テスト用)
+[artifacts.au2math_test-obj2]
+enabled = false
+build = "aulua build"
+destination = "Script/au2math_test.obj2"
+source = ".aulua/build/au2math_test.obj2"
+
+[artifacts.au2math_test-obj2.profiles.debug]
+enabled = true
+
+## testlib.lua (テスト用)
+[artifacts.testlib-lua]
+enabled = false
+destination = "Script/testlib.lua"
+source = "tests/lua/testlib.lua"
+
+[artifacts.testlib-lua.profiles.debug]
+enabled = true

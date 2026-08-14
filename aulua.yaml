@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=./.aulua/aulua.schema.json
+
+build:
+  out_dir: .aulua/build
+
+scripts:
+  - name: au2math_test.obj2
+    sources:
+      - path: tests/lua/au2math_test.lua

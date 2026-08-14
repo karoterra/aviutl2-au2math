@@ -2,8 +2,14 @@
 /.aviutl2-cli
 /release
 
+# aulua
+/.aulua
+
 # Rust
 /target
+
+# Lua
+/tests/lua/definitions/
 
 # Visual Studio Code
 .vscode/

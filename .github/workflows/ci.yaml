@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7
+
+      - name: Setup Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+          rustflags: ""
+
+      - name: Setup mise
+        uses: jdx/mise-action@v4
+        with:
+          install: true
+
+      - name: Fetch LuaLS definitions
+        run: mise run update:aviutl2-definitions
+
+      - name: Check
+        run: mise run check
+
+      - name: Test
+        run: mise run test
+
+      - name: Generate third-party licenses
+        run: mise run generate:licenses
+
+      - name: Build and Package au2pkg
+        run: au2 release

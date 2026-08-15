@@ -60,6 +60,10 @@ impl Au2MathModule {
     fn vec2_splat(v: f64) -> ScriptModuleUserData<crate::vec2::Vec2> {
         crate::vec2::Vec2::splat(v).into()
     }
+
+    fn vec2_from_angle(angle: f64) -> ScriptModuleUserData<crate::vec2::Vec2> {
+        crate::vec2::Vec2::from_angle(angle).into()
+    }
 }
 
 aviutl2::register_script_module!(Au2MathModule);

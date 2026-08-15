@@ -53,24 +53,72 @@ local function assert_equal(actual, expected)
 end
 M.assert_equal = assert_equal
 
+---@param actual number
+---@param expected number
+---@param epsilon number
+---@return boolean
+local function near(actual, expected, epsilon)
+    return math.abs(actual - expected) <= epsilon
+end
+
 ---`abs(actual - expected) <= epsilon` ならパス
 ---@param actual number
 ---@param expected number
 ---@param epsilon number
 local function assert_near(actual, expected, epsilon)
-    if not (math.abs(actual - expected) <= epsilon) then
+    if not near(actual, expected, epsilon) then
         error(("expected %.17g ± %.17g, got %.17g"):format(expected, epsilon, actual), 2)
     end
 end
 M.assert_near = assert_near
+
+---エラーが発生すればパス
+---@param fn function
+---@return any error
+local function assert_error(fn)
+    local ok, err = pcall(fn)
+    if ok then
+        error("expected error, but no error", 2)
+    end
+    return err
+end
+M.assert_error = assert_error
+
+---指定した文字列を含むエラーが発生すればパス
+---@param expected string
+---@param fn function
+local function assert_error_contains(expected, fn)
+    local ok, err = pcall(fn)
+    if ok then
+        error("expected error, but no error", 2)
+    end
+
+    local message = tostring(err)
+
+    if not message:find(expected, 1, true) then
+        error(("expected error containing %q, got %q"):format(expected, message), 2)
+    end
+end
+M.assert_error_contains = assert_error_contains
 
 ---vec2 の near アサート
 ---@param v au2math.Vec2
 ---@param x number
 ---@param y number
 local function assert_vec2_near(v, x, y)
-    assert_near(v.x, x, DEFAULT_EPSILON)
-    assert_near(v.y, y, DEFAULT_EPSILON)
+    local epsilon = DEFAULT_EPSILON
+    if not near(v.x, x, epsilon) or not near(v.y, y, epsilon) then
+        error(
+            ("expected Vec2(%s, %s) ± %.17g, got Vec2(%s, %s)"):format(
+                tostring(x),
+                tostring(y),
+                epsilon,
+                tostring(v.x),
+                tostring(v.y)
+            ),
+            2
+        )
+    end
 end
 M.assert_vec2_near = assert_vec2_near
 
@@ -79,8 +127,12 @@ M.assert_vec2_near = assert_vec2_near
 ---@param x number
 ---@param y number
 local function assert_vec2_equal(v, x, y)
-    assert_equal(v.x, x)
-    assert_equal(v.y, y)
+    if v.x ~= x or v.y ~= y then
+        error(
+            ("expected Vec2(%s, %s), got Vec2(%s, %s)"):format(tostring(x), tostring(y), tostring(v.x), tostring(v.y)),
+            2
+        )
+    end
 end
 M.assert_vec2_equal = assert_vec2_equal
 

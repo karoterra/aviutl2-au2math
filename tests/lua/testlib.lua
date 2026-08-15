@@ -65,7 +65,7 @@ end
 M.assert_near = assert_near
 
 ---vec2 の near アサート
----@param v any
+---@param v au2math.Vec2
 ---@param x number
 ---@param y number
 local function assert_vec2_near(v, x, y)
@@ -75,7 +75,7 @@ end
 M.assert_vec2_near = assert_vec2_near
 
 ---vec2 の equal アサート
----@param v any
+---@param v au2math.Vec2
 ---@param x number
 ---@param y number
 local function assert_vec2_equal(v, x, y)

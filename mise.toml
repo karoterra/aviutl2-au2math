@@ -2,6 +2,7 @@
 "github:EmbarkStudios/cargo-about" = "latest"
 "github:karoterra/aviutl2-aulua" = "latest"
 "github:sevenc-nanashi/aviutl2-cli" = { version = "latest", bin = "au2.exe" }
+lua-language-server = "latest"
 stylua = "latest"
 
 [tasks."prepare:au2"]
@@ -27,12 +28,17 @@ run = "au2 dev"
 description = "Check format"
 run = [
     "cargo fmt --all --check",
-    "stylua --check tests/lua",
+    "stylua --check tests/lua/ definitions/",
 ]
 
 [tasks."check:clippy"]
 description = "Clippy"
 run = "cargo clippy --all-targets -- -D warnings"
+
+[tasks."check:lua"]
+description = "Check Lua"
+shell = "pwsh -NoProfile -Command"
+run = "lua-language-server --check . --checklevel=Warning"
 
 [tasks.check]
 description = "Check all"
@@ -42,7 +48,7 @@ depends = ["check:*"]
 description = "Format"
 run = [
     "cargo fmt --all",
-    "stylua tests/lua",
+    "stylua tests/lua/ definitions/",
 ]
 
 [tasks.test]

@@ -55,6 +55,10 @@ run = [
 description = "Test"
 run = "cargo test --workspace"
 
+[tasks.bench]
+description = "Start AviUtl2 (bench)"
+run = "au2 preview -p bench"
+
 [tasks."generate:licenses"]
 description = "Generate third-party licenses"
 run = "cargo about generate about.hbs -o THIRD-PARTY-LICENSES.html"

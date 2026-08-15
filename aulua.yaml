@@ -7,3 +7,6 @@ scripts:
   - name: au2math_test.obj2
     sources:
       - path: tests/lua/au2math_test.lua
+  - name: au2math_bench.obj2
+    sources:
+      - path: benchmarks/lua/au2math_bench.lua

@@ -23,6 +23,10 @@ destination = "Script/Karoterra.Au2Math/au2math.mod2"
 build = "cargo build"
 source = "target/debug/au2math.dll"
 
+[artifacts.au2math-mod2.profiles.bench]
+build = "cargo build --release"
+source = "target/release/au2math.dll"
+
 [artifacts.au2math-mod2.profiles.release]
 build = "cargo build --release"
 source = "target/release/au2math.dll"
@@ -44,4 +48,32 @@ destination = "Script/testlib.lua"
 source = "tests/lua/testlib.lua"
 
 [artifacts.testlib-lua.profiles.debug]
+enabled = true
+
+## au2math_bench.obj2 (ベンチマーク用)
+[artifacts.au2math_bench-obj2]
+enabled = false
+build = "aulua build"
+destination = "Script/au2math_bench.obj2"
+source = ".aulua/build/au2math_bench.obj2"
+
+[artifacts.au2math_bench-obj2.profiles.bench]
+enabled = true
+
+## benchlib.lua (ベンチマーク用)
+[artifacts.benchlib-lua]
+enabled = false
+destination = "Script/benchlib.lua"
+source = "benchmarks/lua/benchlib.lua"
+
+[artifacts.benchlib-lua.profiles.bench]
+enabled = true
+
+## luamath.lua (ベンチマーク用)
+[artifacts.luamath-lua]
+enabled = false
+destination = "Script/luamath.lua"
+source = "benchmarks/lua/luamath.lua"
+
+[artifacts.luamath-lua.profiles.bench]
 enabled = true

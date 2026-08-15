@@ -2,6 +2,7 @@
 name = "aviutl2-au2math"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
 
 [lib]
 name = "au2math"

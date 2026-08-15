@@ -1,0 +1,12 @@
+accepted = [
+    "Apache-2.0",
+    "MIT",
+    "BSD-2-Clause",
+    "Zlib",
+    "Unicode-3.0",
+    "Unlicense",
+]
+targets = [
+    "x86_64-pc-windows-msvc",
+]
+ignore-dev-dependencies = true

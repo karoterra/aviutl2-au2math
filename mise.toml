@@ -54,3 +54,7 @@ run = [
 [tasks.test]
 description = "Test"
 run = "cargo test --workspace"
+
+[tasks."generate:licenses"]
+description = "Generate third-party licenses"
+run = "cargo about generate about.hbs -o THIRD-PARTY-LICENSES.html"

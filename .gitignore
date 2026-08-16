@@ -8,6 +8,10 @@
 # Rust
 /target
 
+# C/C++
+/build
+/benchmarks/native/cpp/build/
+
 # Lua
 /tests/lua/definitions/
 

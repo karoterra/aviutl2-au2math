@@ -77,3 +77,19 @@ source = "benchmarks/lua/luamath.lua"
 
 [artifacts.luamath-lua.profiles.bench]
 enabled = true
+
+## benchmark_module.mod2 (ベンチマーク用)
+[artifacts.benchmark_module-mod2]
+enabled = false
+build = [
+    "cmake --preset vs -S benchmarks/native/cpp",
+    "cmake --build benchmarks/native/cpp/build/vs --config Release",
+]
+destination = "Script/benchmark_module.mod2"
+source = "benchmarks/native/cpp/build/vs/Release/benchmark_module.mod2"
+
+[artifacts.benchmark_module-mod2.profiles.bench]
+enabled = true
+
+[artifacts.benchmark_module-mod2.profiles.debug]
+enabled = true
